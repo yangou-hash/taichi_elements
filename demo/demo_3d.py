@@ -25,6 +25,12 @@ mpm.add_cube(lower_corner=[2, 8, 3],
 
 mpm.set_gravity((0, -50, 0))
 
+mpm.add_wind_field(
+    lower_bound=[0, 0, 0],
+    upper_bound=[3, 10, 10],
+    force=[200, 0, 0]
+)
+
 for frame in range(1500):
     mpm.step(4e-3)
     colors = np.array([0x068587, 0xED553B, 0xEEEEF0, 0xFFFF00],

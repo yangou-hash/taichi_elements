@@ -318,6 +318,26 @@ class MPMSolver:
         assert len(g) == self.dim
         self.gravity[None] = g
 
+    def add_wind_field(self, lower_bound, upper_bound, force):
+        lower_bound = list(lower_bound)
+        upper_bound = list(upper_bound)
+        force = list(force)
+        assert len(lower_bound) == self.dim
+        assert len(upper_bound) == self.dim
+        assert len(force) == self.dim
+
+        @ti.kernel
+        def apply_wind(t: ti.f32, dt: ti.f32, grid_v: ti.template()):
+            for I in ti.grouped(grid_v):
+                grid_pos = I * self.dx
+                inside = True
+                for d in ti.static(range(self.dim)):
+                    inside = inside and (lower_bound[d] <= grid_pos[d] < upper_bound[d])
+                if inside:
+                    grid_v[I] += dt * ti.Vector(force)
+
+        self.grid_postprocess.append(apply_wind)
+
     @ti.func
     def sand_projection(self, sigma, p):
         sigma_out = ti.Matrix.zero(ti.f32, self.dim, self.dim)
