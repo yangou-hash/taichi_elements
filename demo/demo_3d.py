@@ -1,10 +1,16 @@
 import sys
 import os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'local_packages'))
 
-import taichi as ti
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, project_root)
+
 import numpy as np
 import utils
+
+local_packages = os.path.join(project_root, 'local_packages')
+sys.path.insert(0, local_packages)
+
+import taichi as ti
 from engine.mpm_solver import MPMSolver
 
 write_to_disk = False

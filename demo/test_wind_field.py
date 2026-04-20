@@ -7,10 +7,13 @@ os.environ["TI_LOG_LEVEL"] = "error"
 
 project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, project_root)
-sys.path.insert(0, os.path.join(project_root, 'local_packages'))
+
+import numpy as np
+
+local_packages = os.path.join(project_root, 'local_packages')
+sys.path.insert(0, local_packages)
 
 import taichi as ti
-import numpy as np
 from engine.mpm_solver import MPMSolver
 
 ti.init(arch=ti.cpu, log_level=ti.ERROR)
