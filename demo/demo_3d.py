@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'local_packages'))
+
 import taichi as ti
 import numpy as np
 import utils
@@ -5,8 +9,8 @@ from engine.mpm_solver import MPMSolver
 
 write_to_disk = False
 
-# Try to run on GPU
-ti.init(arch=ti.cuda, device_memory_GB=4.0)
+# Try to run on CPU (for testing)
+ti.init(arch=ti.cpu)
 
 gui = ti.GUI("Taichi Elements", res=512, background_color=0x112F41)
 
